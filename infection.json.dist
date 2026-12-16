@@ -1,0 +1,39 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "phpUnit": {
+        "configDir": "."
+    },
+    "testFrameworkOptions": "--exclude-group=live",
+    "logs": {
+        "text": "build/infection.log",
+        "summary": "build/infection-summary.log"
+    },
+    "mutators": {
+        "@default": true,
+        "IncrementInteger": {
+            "ignore": [
+                "Loppep\\PeppolDirectoryClient\\Data\\MatchType::toArray",
+                "Loppep\\PeppolDirectoryClient\\Data\\SearchResult::toArray"
+            ]
+        },
+        "DecrementInteger": {
+            "ignore": [
+                "Loppep\\PeppolDirectoryClient\\Data\\MatchType::toArray",
+                "Loppep\\PeppolDirectoryClient\\Data\\SearchResult::toArray"
+            ]
+        },
+        "Throw_": {
+            "ignore": [
+                "Loppep\\PeppolDirectoryClient\\Enum\\Environment::peppolDirectoryUrl",
+                "Loppep\\PeppolDirectoryClient\\Enum\\Environment::peppolSmlDnsZoneName"
+            ]
+        }
+    },
+    "minMsi": 100,
+    "minCoveredMsi": 100
+}

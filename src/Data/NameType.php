@@ -37,9 +37,14 @@ class NameType implements JsonSerializable
      */
     public static function fromXml(SimpleXMLElement $element): NameType
     {
+        $attributes = $element->attributes();
+
+        // The Directory sends "language". "lang" is still read for callers that parse other sources.
+        $language = $attributes['language'] ?? $attributes['lang'];
+
         return new NameType(
             (string)$element,
-            isset($element->attributes()['lang']) ? (string)$element->attributes()['lang'] : null,
+            $language === null ? null : (string)$language,
         );
     }
 

@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace Loppep\PeppolDirectoryClient\Data;
 
+use JsonException;
 use JsonSerializable;
+use Loppep\PeppolDirectoryClient\Util\Xml;
 use SimpleXMLElement;
 
 use function array_filter;
 use function array_map;
-use function is_array;
+use function count;
+use function json_decode;
+use function json_encode;
 
 class MatchType implements JsonSerializable
 {
@@ -43,6 +47,7 @@ class MatchType implements JsonSerializable
      * @param array<int, IdType>|IdType[] $docTypeId
      * @param array<int, EntityType>|EntityType[] $entity
      * @param bool $registered
+     * @param string|null $smpUrl
      */
     public function __construct(
         IdType $participantId,
@@ -82,19 +87,11 @@ class MatchType implements JsonSerializable
             IdType::fromXml($element->participantID),
             array_map(
                 static fn(SimpleXMLElement $docTypeId): IdType => IdType::fromXml($docTypeId),
-                array_filter(
-                    is_array($element->docTypeID)
-                        ? $element->docTypeID
-                        : [$element->docTypeID]
-                ),
+                Xml::elements($element->docTypeID),
             ),
             array_map(
                 static fn(SimpleXMLElement $entity): EntityType => EntityType::fromXml($entity),
-                array_filter(
-                    is_array($element->entity)
-                        ? $element->entity
-                        : [$element->entity]
-                )
+                Xml::elements($element->entity)
             ),
         );
     }
@@ -115,7 +112,7 @@ class MatchType implements JsonSerializable
                 static fn(array $entity): EntityType => EntityType::fromArray($entity),
                 $array['entity'],
             ),
-            $array['registered'],
+            $array['registered'] ?? false,
             $array['smpUrl'] ?? null,
         );
     }
@@ -135,7 +132,7 @@ class MatchType implements JsonSerializable
     }
 
     /**
-     * @param array $docTypeId
+     * @param array<int, IdType> $docTypeId
      * @return MatchType
      */
     public function withDocTypeId(array $docTypeId): MatchType
@@ -160,12 +157,13 @@ class MatchType implements JsonSerializable
             $this->docTypeId,
             $this->entity,
             $this->registered,
-            $this->smpUrl,
+            $smpUrl,
         );
     }
 
     /**
-     * @throws \JsonException
+     * @return array
+     * @throws JsonException
      */
     public function toArray(): array
     {

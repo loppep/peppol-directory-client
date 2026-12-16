@@ -63,9 +63,9 @@ class Environment
     {
         switch ($this->value) {
             case self::Production:
-                return 'edelivery.tech.ec.europa.eu.';
+                return 'participant.sml.prod.tech.peppol.org.';
             case self::Testing:
-                return 'acc.edelivery.tech.ec.europa.eu.';
+                return 'participant.sml.test.tech.peppol.org.';
             default:
                 throw new RuntimeException("Unknown environment: $this->value");
         }

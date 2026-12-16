@@ -5,16 +5,15 @@ declare(strict_types=1);
 namespace Loppep\PeppolDirectoryClient\Data;
 
 use JsonSerializable;
+use Loppep\PeppolDirectoryClient\Util\Xml;
 use SimpleXMLElement;
 
-use function array_filter;
 use function array_map;
-use function is_array;
 
 class EntityType implements JsonSerializable
 {
     /**
-     * @var array<int, NameType>|NameType
+     * @var array<int, NameType>
      */
     public array $name;
 
@@ -29,7 +28,7 @@ class EntityType implements JsonSerializable
     public ?string $geoInfo;
 
     /**
-     * @var array<int, IdType>|IdType
+     * @var array<int, IdType>
      */
     public array $identifier;
 
@@ -39,7 +38,7 @@ class EntityType implements JsonSerializable
     public ?string $website;
 
     /**
-     * @var array<int, ContactType>|ContactType
+     * @var array<int, ContactType>
      */
     public array $contact;
 
@@ -59,12 +58,12 @@ class EntityType implements JsonSerializable
     public bool $deleted = false;
 
     /**
-     * @param array<int, NameType>|NameType $name
+     * @param array<int, NameType> $name
      * @param string $countryCode
      * @param string|null $geoInfo
-     * @param array<int, IdType>|IdType $identifier
+     * @param array<int, IdType> $identifier
      * @param string|null $website
-     * @param array<int, ContactType>|ContactType $contact
+     * @param array<int, ContactType> $contact
      * @param string|null $additionalInfo
      * @param string $regDate
      * @param bool $deleted
@@ -100,30 +99,18 @@ class EntityType implements JsonSerializable
         return new EntityType(
             array_map(
                 static fn(SimpleXMLElement $name): NameType => NameType::fromXml($name),
-                array_filter(
-                    is_array($element->name)
-                        ? $element->name
-                        : [$element->name]
-                ),
+                Xml::elements($element->name),
             ),
             (string)$element->countryCode,
             isset($element->geoInfo) ? (string)$element->geoInfo : null,
             array_map(
                 static fn(SimpleXMLElement $identifier): IdType => IdType::fromXml($identifier),
-                array_filter(
-                    is_array($element->identifier)
-                        ? $element->identifier
-                        : [$element->identifier]
-                ),
+                Xml::elements($element->identifier),
             ),
             isset($element->website) ? (string)$element->website : null,
             array_map(
                 static fn(SimpleXMLElement $contact): ContactType => ContactType::fromXml($contact),
-                array_filter(
-                    is_array($element->contact)
-                        ? $element->contact
-                        : [$element->contact]
-                ),
+                Xml::elements($element->contact),
             ),
             isset($element->additionalInfo) ? (string)$element->additionalInfo : null,
             (string)$element->regDate,

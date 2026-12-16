@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resultlist xmlns:pd="http://www.peppol.eu/schema/pd/result/1.0" version="1.0" total-result-count="1179" used-result-count="2" result-page-index="3" result-page-count="2" first-result-index="6" last-result-index="7">
+  <match>
+    <participantID scheme="iso6523-actorid-upis">0208:0123456789</participantID>
+    <docTypeID scheme="busdox-docid-qns">urn:example:invoice::2.1</docTypeID>
+    <docTypeID scheme="busdox-docid-qns">urn:example:creditnote::2.1</docTypeID>
+    <entity deleted="true">
+      <name>Example Company</name>
+      <name language="nl">Voorbeeldbedrijf</name>
+      <countryCode>BE</countryCode>
+      <geoInfo>Gent</geoInfo>
+      <identifier scheme="VAT">BE0123456789</identifier>
+      <identifier scheme="KBO">0123456789</identifier>
+      <website>https://example.org</website>
+      <contact type="sales" name="Sales desk" phone="+32 9 000 00 00" email="sales@example.org"/>
+      <contact name="Support"/>
+      <additionalInfo>Additional information</additionalInfo>
+      <regDate>2025-04-01</regDate>
+    </entity>
+    <entity>
+      <name>Second Entity</name>
+      <countryCode>NL</countryCode>
+      <regDate>2024-01-01</regDate>
+    </entity>
+  </match>
+  <pd:match>
+    <pd:participantID scheme="iso6523-actorid-upis">9925:be0987654321</pd:participantID>
+    <pd:entity>
+      <pd:name>Prefixed Company</pd:name>
+      <pd:countryCode>FR</pd:countryCode>
+      <pd:regDate>2020-01-01</pd:regDate>
+    </pd:entity>
+  </pd:match>
+</resultlist>
